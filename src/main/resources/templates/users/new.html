@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Новый пользователь</title>
+</head>
+<body>
+<h1>Новый пользователь</h1>
+<p th:if="${errorMessage}" style="color:#ff0000" th:text="${errorMessage}"></p>
+<form th:action="@{/users}" th:object="${user}" method="post">
+    <div>
+        <label for="name">Имя:</label>
+        <input type="text" id="name" th:field="*{name}" />
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}" />
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+    </div>
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/users}">Назад</a>
+</form>
+</body>
+</html>
+
+
+
